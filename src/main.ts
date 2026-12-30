@@ -8,7 +8,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const canvas = $<HTMLCanvasElement>('view'), ctx = canvas.getContext('2d')!
 const stage = canvas.parentElement!
 const loose = $<HTMLInputElement>('loose')
-const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+const matches = (n: number) => `${n} ${n === 1 ? 'match' : 'matches'}`
 
 const WORK = 1000 // longest side analysed, in pixels
 const SHOW = 2000 // longest side kept for display and saving
@@ -72,6 +72,7 @@ async function load(source: Blob, first = false) {
   dim = grayscale(big)
   wall = done
   groups = colorsOn(wall)
+  stage.style.setProperty('--ratio', String(h / w))
   edits.clear(); compared = null; cursor = null; seed = null; holds = []
   loose.value = '1'
   document.querySelector<HTMLInputElement>('input[value=pick]')!.checked = true
@@ -80,9 +81,9 @@ async function load(source: Blob, first = false) {
   const start = first ? groups.find((g) => g.name === 'Red') : null
   if (start) {
     pick(start.color)
-    say(start.name, `Example wall, ${count(start.holds.length, 'hold')}. Tap any other hold to see its route.`)
+    say(start.name, `Example wall, ${matches(start.holds.length)}. Tap any other hold to see its route.`)
   }
-  else if (groups.length) { refresh(); say('Tap your first hold', 'Or choose a color below.') }
+  else if (groups.length) { refresh(); say('Tap your first hold', 'Or choose a color. If somebody is on the wall, their clothes may match too.') }
   else { refresh(); say('No holds found', 'Tap a hold to try anyway, or use a sharper, brighter photo taken straight on.') }
 }
 
@@ -112,7 +113,7 @@ function refresh() {
   holds = toHolds(wall, picked, edits)
   if (seed) {
     const sure = holds.filter((o) => o.sure).length, maybe = holds.length - sure
-    say(nameOf(seed), count(sure, 'hold') + (maybe ? `, and ${maybe} close ${maybe === 1 ? 'call' : 'calls'} (dashed)` : ''))
+    say(nameOf(seed), matches(sure) + (maybe ? `, and ${maybe} close ${maybe === 1 ? 'call' : 'calls'} (dashed)` : ''))
   }
   const name = seed && nameOf(seed)
   $('tape').style.backgroundImage = name ? tape(name) : ''
@@ -137,6 +138,7 @@ function say(title: string, detail: string) {
 
 function tapAt(x: number, y: number) {
   if (!wall) return
+  scrollTo(0, 0) // on phones, the answer may have scrolled under the wall
   const id = regionAt(wall, x, y, 22 / view.k)
   if (id === null) return say('No hold there', 'Zoom in and tap the middle of a hold.')
   const color = colorOf(wall, id)
@@ -167,7 +169,7 @@ function showColors() {
     b.setAttribute('aria-pressed', 'false')
     swatch.style.backgroundImage = tape(g.name)
     n.textContent = String(g.holds.length)
-    n.setAttribute('aria-label', count(g.holds.length, 'hold'))
+    n.setAttribute('aria-label', matches(g.holds.length))
     b.append(swatch, g.name, n)
     b.onclick = () => pick(g.color)
     return b
@@ -190,9 +192,9 @@ function render(c: CanvasRenderingContext2D, k: number) {
     c.save(); c.clip(lit); c.drawImage(photo, 0, 0, w, h); c.restore()
     c.lineJoin = 'round'
     for (const o of holds) {
-      const p = path(o)
-      c.setLineDash([]); c.lineWidth = 6 / k; c.strokeStyle = '#000'; c.stroke(p)
-      c.setLineDash(o.sure ? [] : [6 / k, 5 / k]); c.lineWidth = 3 / k; c.strokeStyle = '#fff'; c.stroke(p)
+      const p = path(o), fine = Math.min(1, Math.max(0.5, (Math.sqrt(o.area) * k) / 30)) / k // thinner on small holds
+      c.setLineDash([]); c.lineWidth = 6 * fine; c.strokeStyle = '#000'; c.stroke(p)
+      c.setLineDash(o.sure ? [] : [6 * fine, 5 * fine]); c.lineWidth = 3 * fine; c.strokeStyle = '#fff'; c.stroke(p)
     }
     c.setLineDash([])
   }
@@ -200,10 +202,13 @@ function render(c: CanvasRenderingContext2D, k: number) {
     c.font = `700 ${13 / k}px Atkinson, sans-serif`
     c.textAlign = 'center'; c.textBaseline = 'middle'
     const done = new Set<number>()
+    const placed: number[][] = [] // labels that would overlap wait until there is room, by zooming in
     for (const g of groups) for (const o of g.holds) {
-      if (o.area < w * h * 0.0004 || o.regions.some((id) => done.has(id))) continue
+      if (o.area < w * h * 0.0006 || o.regions.some((id) => done.has(id))) continue
       for (const id of o.regions) done.add(id)
       const tw = c.measureText(g.name).width + 8 / k, th = 18 / k
+      if (placed.some(([x, y, pw]) => Math.abs(x - o.cx) < (pw + tw) / 2 && Math.abs(y - o.cy) < th)) continue
+      placed.push([o.cx, o.cy, tw])
       c.fillStyle = '#000'; c.fillRect(o.cx - tw / 2, o.cy - th / 2, tw, th)
       c.fillStyle = '#fff'; c.fillText(g.name, o.cx, o.cy + 1 / k)
     }

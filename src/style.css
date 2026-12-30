@@ -19,8 +19,8 @@ header p { display: none; color: #cbc5b6 }
 .photo:hover span { background: #ffe06a }
 .photo:has(:focus-visible) { outline: 3px solid var(--chalk); outline-offset: 2px }
 
-main { display: grid; min-height: 0; grid-template-rows: minmax(17rem, 52dvh) auto }
-.wall { position: relative; min-width: 0; overflow: hidden; background: #0c0c0b }
+main { display: grid; min-height: 0; grid-template-rows: auto 1fr }
+.wall { position: sticky; top: 0; z-index: 1; height: clamp(16rem, 100vw * var(--ratio, 1.08), 58dvh); min-width: 0; overflow: hidden; background: #0c0c0b }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
 #view:focus-visible { outline-offset: -3px }
 #busy { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--chalk); color: var(--ink); padding: .6rem 1rem; font-weight: 700 }
@@ -65,5 +65,6 @@ a { color: inherit; text-underline-offset: 2px }
   body { height: 100dvh; overflow: hidden }
   header p { display: block }
   main { grid-template: 1fr / 1fr minmax(19rem, 24rem) }
+  .wall { position: relative; height: auto }
   .card { overflow-y: auto; overscroll-behavior: contain }
 }

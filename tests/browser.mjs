@@ -31,7 +31,7 @@ async function walk(name, options) {
 
   await tap(526, 567)
   assert.equal(await text(page, '#name'), 'Green')
-  assert.match(await text(page, '#count'), /^4 holds/)
+  assert.match(await text(page, '#count'), /^4 matches/)
   await shot('2-green')
 
   await page.getByRole('radio', { name: 'Compare It' }).check()
@@ -39,19 +39,23 @@ async function walk(name, options) {
   assert.equal(await text(page, '#name'), 'Different')
   await tap(280, 262)
   assert.equal(await text(page, '#name'), 'Same color')
+  const verdict = await page.locator('#name').boundingBox(), wallBox = await page.locator('#view').boundingBox()
+  assert.ok(verdict.x >= wallBox.x + wallBox.width || verdict.y >= wallBox.y + wallBox.height, 'the answer is not hidden under the wall')
   await shot('3-compare')
 
   await page.getByRole('radio', { name: 'Add or Remove' }).check()
   await tap(280, 262)
-  assert.match(await text(page, '#count'), /^3 holds/)
+  assert.match(await text(page, '#count'), /^3 matches/)
   await tap(280, 262)
-  assert.match(await text(page, '#count'), /^4 holds/)
+  assert.match(await text(page, '#count'), /^4 matches/)
 
   await page.getByRole('radio', { name: 'Show Its Route' }).check()
   await page.getByRole('button', { name: /^Yellow/ }).click()
   assert.equal(await text(page, '#name'), 'Yellow')
   await page.getByRole('button', { name: 'Name Every Hold' }).click()
   await page.waitForTimeout(100)
+  const seen = await page.locator('#view').boundingBox()
+  assert.ok(seen.y + seen.height > 200, 'the wall stays in view while using the controls')
   await shot('4-names')
 
   if (!options.hasTouch && engine === 'chromium') { // Playwright's WebKit here cannot encode images

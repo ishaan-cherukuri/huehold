@@ -77,6 +77,8 @@ async function walk(name, options) {
 
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)
   assert.equal(wide, false, 'page scrolls sideways')
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'large text scrolls sideways')
   assert.deepEqual(errors, [])
 
   if (engine === 'chromium') {

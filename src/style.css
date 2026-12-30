@@ -10,7 +10,7 @@ button, input, label, summary { touch-action: manipulation; font: inherit }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px }
 .card :focus-visible, .card label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px }
 
-header { display: flex; align-items: center; gap: 1rem; padding: calc(.6rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left)) }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: calc(.6rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left)) }
 h1 { font: 800 1.9rem/1 Shoulders, sans-serif }
 header p { display: none; color: #cbc5b6 }
 .photo { margin-left: auto; position: relative; cursor: pointer }
@@ -28,8 +28,8 @@ main { display: grid; min-height: 0; grid-template-rows: auto 1fr }
 
 .card { position: relative; background: var(--chalk); color: var(--ink); color-scheme: light; padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); display: grid; gap: 1.1rem; align-content: start; min-width: 0 }
 .tape { height: calc(1.5rem + 2px); background-size: 1.5rem; margin: -1rem calc(-1 * max(1rem, env(safe-area-inset-right))) 0 calc(-1 * max(1rem, env(safe-area-inset-left))); background-color: #fff; border-bottom: 2px solid var(--ink) }
-.top { display: flex; justify-content: space-between; align-items: start; gap: 1rem }
-.top > :first-child { min-width: 0 }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 1rem }
+.top > :first-child { min-width: 0; flex: 1 1 11rem }
 .zoom { display: flex; flex: none }
 .zoom button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--line); background: #fff; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer }
 .zoom button + button { margin-left: -2px }
@@ -45,7 +45,7 @@ h3, .match label { font-weight: 700; font-size: 1rem }
 #colors button[aria-pressed=true], .actions button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--chalk) }
 #colors button b { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--soft) }
 #colors button[aria-pressed=true] b { color: var(--line) }
-.tools { display: grid; grid-template-columns: repeat(3, 1fr) }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)) }
 .tools label { position: relative; border: 2px solid var(--line); min-height: 2.75rem; display: grid; place-items: center; text-align: center; padding: .3rem; cursor: pointer; line-height: 1.15; background: #fff }
 .tools label + label { margin-left: -2px }
 .tools input { position: absolute; opacity: 0; inset: 0; cursor: pointer }
@@ -54,7 +54,7 @@ h3, .match label { font-weight: 700; font-size: 1rem }
 .match { grid-template-columns: auto 1fr auto; align-items: center }
 .match label { grid-column: 1 / -1 }
 .match input { width: 100%; height: 2.75rem; accent-color: var(--ink) }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem }
 .actions button { min-height: 3rem; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer }
 #save { background: var(--yellow); border-color: var(--ink) }
 summary { cursor: pointer; min-height: 2.75rem; display: list-item; align-content: center }

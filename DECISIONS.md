@@ -9,3 +9,5 @@
 7. **No analytics yet.** Vercel Web Analytics has to be switched on in the dashboard. Steps are in LAUNCH.md.
 8. **Brainstorming skill's approval steps skipped,** because the brief said not to wait for approval.
 9. **Reddit not used as evidence.** The public archive was down.
+10. **"Matches", not "holds", in every count.** Clothes and wall patches can be counted, so "holds" would claim too much.
+11. **Reddit left out of the five launch communities.** Its current rules could not be read automatically, so they need checking by hand.

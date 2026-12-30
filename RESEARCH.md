@@ -69,3 +69,28 @@ It was close. Learning lines has better evidence and lost on advantage: free, pr
 **Would people switch?** Somebody with an iPhone and ClimbColor may not. Everyone on Android, and anyone who wants an answer in seconds without installing, has no equivalent I could find. Huehold also names each color in words, marks close calls instead of hiding them, and answers "is this hold on my route?"
 
 **Risks:** gym lighting and chalk change colors, so results can be wrong. The app says so, shows its uncertainty and lets people fix mistakes. Photos never leave the phone. It costs nothing to run.
+
+## Results: the original complaints against the live app
+
+| Complaint | Result |
+|---|---|
+| Purple route beside a blue one, some holds "I won't be able to classify" (HN 2025) | **Partly.** Compare It gives a same / close call / different answer. Pale purple and pale blue still come out as close calls, or sometimes as a match. |
+| Color-coded routes are "confusing and frustrating" (HN 2024) | **Solves** the reading part. One tap outlines the route in white, with everything else gray. |
+| "I so often mess up the foot holds" (HN 2024) | **Partly.** Small holds are outlined, but you have to remember them once you are on the wall. |
+| "only to find out it's pink not purple" (Mountain Project 2023) | **Partly.** Color names are shown, but pink and purple sit close together and can be dashed. |
+| People "feel left out of climbing gyms" (Mountain Project 2023) | **Partly.** It removes the need to ask. Only the gym can add tape patterns or labels. |
+| "Bring back colour blind mode" (Kilter 2026) | **Doesn't.** That is about a lit training board. |
+
+**Against asking a friend.** Asking takes another person and has to be repeated as you forget. Here it is photo, then one tap, and the marked picture can be saved. This is a step count, not a test with real climbers. Nobody colorblind has tried it yet.
+
+**Accuracy.** On three wall photos with hand-marked holds, tapping any marked hold found 99.7% of the others of its color, and 0.3% of marked holds of other colors were wrongly included. The matching was tuned on those same photos, so expect worse on new ones. On four further photos, checked only by eye, distinct holds were found well, but climbers' clothes and skin, and in two photos patches of bare wall, were outlined too. Counts are therefore called matches, not holds.
+
+## Five weakest things, and what happened
+
+1. Portrait photos shrank to half the phone's width. Fixed.
+2. Thick outlines hid small holds. Fixed.
+3. The wall scrolled away while using the controls. Fixed.
+4. Zoom buttons covered part of the wall, so a hold under them could not be tapped. Fixed.
+5. Clothes, skin and wall count as holds. Not solved: the wording is honest and Add or Remove cleans up. A trained hold detector is the real fix.
+
+The second round found one more problem, sideways scrolling at 200% text size, now fixed.

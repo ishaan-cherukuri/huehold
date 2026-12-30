@@ -1,0 +1,69 @@
+@font-face { font-family: Shoulders; src: url('@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Atkinson; src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap }
+
+:root { --rubber: #141412; --chalk: #f4f0e6; --yellow: #ffd21f; --ink: #1b1a17; --soft: #5b574d; --line: #cfc8b6; color-scheme: dark }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { background: var(--rubber); color: var(--chalk); font: 400 1rem/1.4 Atkinson, sans-serif; display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; -webkit-tap-highlight-color: transparent }
+button, input, label, summary { touch-action: manipulation; font: inherit }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px }
+.card :focus-visible, .card label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px }
+
+header { display: flex; align-items: center; gap: 1rem; padding: calc(.6rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left)) }
+h1 { font: 800 1.9rem/1 Shoulders, sans-serif }
+header p { display: none; color: #cbc5b6 }
+.photo { margin-left: auto; position: relative; cursor: pointer }
+.photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100% }
+.photo span { display: block; background: var(--yellow); color: var(--ink); font-weight: 700; padding: .65rem 1rem }
+.photo:hover span { background: #ffe06a }
+.photo:has(:focus-visible) { outline: 3px solid var(--chalk); outline-offset: 2px }
+
+main { display: grid; min-height: 0; grid-template-rows: minmax(17rem, 52dvh) auto }
+.wall { position: relative; min-width: 0; overflow: hidden; background: #0c0c0b }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#view:focus-visible { outline-offset: -3px }
+#busy { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--chalk); color: var(--ink); padding: .6rem 1rem; font-weight: 700 }
+.wall.drop { outline: 4px dashed var(--yellow); outline-offset: -10px }
+
+.card { position: relative; background: var(--chalk); color: var(--ink); color-scheme: light; padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); display: grid; gap: 1.1rem; align-content: start; min-width: 0 }
+.tape { height: calc(1.5rem + 2px); background-size: 1.5rem; margin: -1rem calc(-1 * max(1rem, env(safe-area-inset-right))) 0 calc(-1 * max(1rem, env(safe-area-inset-left))); background-color: #fff; border-bottom: 2px solid var(--ink) }
+.top { display: flex; justify-content: space-between; align-items: start; gap: 1rem }
+.top > :first-child { min-width: 0 }
+.zoom { display: flex; flex: none }
+.zoom button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--line); background: #fff; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer }
+.zoom button + button { margin-left: -2px }
+.zoom button:hover { border-color: var(--ink) }
+h2 { font: 800 clamp(2.6rem, 13vw, 3.6rem)/.95 Shoulders, sans-serif }
+#count { font-size: 1.1rem; min-height: 1.4em }
+h3, .match label { font-weight: 700; font-size: 1rem }
+.group { display: grid; gap: .5rem; min-width: 0 }
+#colors { display: flex; flex-wrap: wrap; gap: .5rem }
+#colors button { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .75rem 0 0; background: #fff; border: 2px solid var(--line); color: var(--ink); cursor: pointer }
+#colors button i { align-self: stretch; width: 1.5rem; border-right: 2px solid var(--ink); background: #fff 0 0 / 1.375rem }
+#colors button:hover, .actions button:hover, .tools label:hover { border-color: var(--ink) }
+#colors button[aria-pressed=true], .actions button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--chalk) }
+#colors button b { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--soft) }
+#colors button[aria-pressed=true] b { color: var(--line) }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr) }
+.tools label { position: relative; border: 2px solid var(--line); min-height: 2.75rem; display: grid; place-items: center; text-align: center; padding: .3rem; cursor: pointer; line-height: 1.15; background: #fff }
+.tools label + label { margin-left: -2px }
+.tools input { position: absolute; opacity: 0; inset: 0; cursor: pointer }
+.tools label:has(:checked) { background: var(--ink); color: var(--chalk); border-color: var(--ink) }
+#hint { color: var(--soft) }
+.match { grid-template-columns: auto 1fr auto; align-items: center }
+.match label { grid-column: 1 / -1 }
+.match input { width: 100%; height: 2.75rem; accent-color: var(--ink) }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
+.actions button { min-height: 3rem; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer }
+#save { background: var(--yellow); border-color: var(--ink) }
+summary { cursor: pointer; min-height: 2.75rem; display: list-item; align-content: center }
+details ul { padding-left: 1.2rem; display: grid; gap: .4rem; margin-bottom: .8rem }
+a { color: inherit; text-underline-offset: 2px }
+
+@media (min-width: 56rem), (orientation: landscape) and (min-width: 40rem) {
+  body { height: 100dvh; overflow: hidden }
+  header p { display: block }
+  main { grid-template: 1fr / 1fr minmax(19rem, 24rem) }
+  .card { overflow-y: auto; overscroll-behavior: contain }
+}

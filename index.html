@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huehold: see which holds are on your route</title>
+<meta name="description" content="For colorblind climbers. Tap one hold in a photo of the gym wall and every hold of that color is outlined. Free, no account, and your photo never leaves your phone.">
+<meta name="theme-color" content="#141412">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://huehold.vercel.app/">
+<meta property="og:title" content="Tap one hold. See the whole route.">
+<meta property="og:description" content="A free tool for colorblind climbers. Works in the browser, and photos stay on your phone.">
+<meta property="og:image" content="https://huehold.vercel.app/social.png">
+<meta property="og:url" content="https://huehold.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="fetch" crossorigin href="/wall.jpg">
+</head>
+<body>
+<header>
+  <h1 translate="no">Huehold</h1>
+  <p>Tap one hold. See the whole route.</p>
+  <label class="photo"><input type="file" id="file" accept="image/*"><span>Use Your Photo</span></label>
+</header>
+<main>
+  <section class="wall" aria-label="Wall photo">
+    <canvas id="view" tabindex="0" role="application" aria-label="Wall photo. Arrow keys move the crosshair, Enter picks the hold under it, plus and minus zoom."></canvas>
+    <p id="busy" role="status" hidden>Reading the wall…</p>
+  </section>
+  <section class="card" aria-label="Route">
+    <div class="tape" id="tape" aria-hidden="true"></div>
+    <div class="top">
+      <div role="status" aria-live="polite">
+        <h2 id="name"></h2>
+        <p id="count"></p>
+      </div>
+      <div class="zoom">
+        <button id="out" aria-label="Zoom out">−</button>
+        <button id="in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div class="group">
+      <h3 id="tool-title">When you tap a hold</h3>
+      <div class="tools" id="tools" role="radiogroup" aria-labelledby="tool-title">
+        <label><input type="radio" name="tool" value="pick" checked><span>Show Its Route</span></label>
+        <label><input type="radio" name="tool" value="check"><span>Compare It</span></label>
+        <label><input type="radio" name="tool" value="fix"><span>Add or Remove</span></label>
+      </div>
+      <p id="hint"></p>
+    </div>
+    <div class="group">
+      <h3 id="colors-title">Colors on this wall</h3>
+      <div id="colors" role="group" aria-labelledby="colors-title"></div>
+    </div>
+    <div class="group match">
+      <label for="loose">Color match</label>
+      <span aria-hidden="true">Strict</span>
+      <input type="range" id="loose" min="0.5" max="1.7" step="0.1" value="1">
+      <span aria-hidden="true">Loose</span>
+    </div>
+    <div class="actions">
+      <button id="labels" aria-pressed="false">Name Every Hold</button>
+      <button id="save">Save Picture</button>
+    </div>
+    <details>
+      <summary>Better photos, limits and privacy</summary>
+      <ul>
+        <li>Stand back and shoot straight on, with nobody on the wall. Clothes and skin can match too.</li>
+        <li>Solid outline: same color. Dashed outline: a close call, so check it up close.</li>
+        <li>Chalk, shadows and colored light can fool it. Two routes of one color light up together; use Add or Remove.</li>
+        <li>It reads color only. Ask gym staff if a route matters for safety or a competition.</li>
+        <li>Photos stay on this device. Nothing is uploaded and nothing is tracked.</li>
+      </ul>
+      <p><a href="https://github.com/ishaan-cherukuri/huehold/issues/new?title=What%27s%20still%20annoying%20about%20this%3F&amp;body=What%20happened%2C%20and%20what%20did%20you%20expect%3F%0A%0APhone%20and%20browser%3A">What’s still annoying about this?</a> · <a href="https://github.com/ishaan-cherukuri/huehold">Source code</a></p>
+    </details>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
